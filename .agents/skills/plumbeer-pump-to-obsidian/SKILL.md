@@ -11,13 +11,13 @@ description: >-
   drafting. Always shows a plan for approval before opening a PR, then
   auto-merges once approved.
 compatibility: >-
-  Requires git, GitHub CLI (gh), and access to the GitHub MCP. Targets the
+  Requires git and an authenticated GitHub CLI (gh). Targets the
   marioplumbeer/obsidian repository; not suitable for other vaults. YouTube
   sources additionally require yt-dlp installed and on PATH. Article sources
   require WebFetch (or the web-fetch agent) and WebSearch.
 metadata:
   author: plumbeer
-  version: "2.1"
+  version: "2.2"
   category: knowledge-management
 ---
 
@@ -77,22 +77,46 @@ changes, revise and re-present. Do not proceed to Phase 3 until they approve.
 
 ## Phase 3 — Open PR
 
-Operate on `marioplumbeer/obsidian` using the GitHub MCP tools (`mcp__github__*`).
-If those tools are not scoped to the vault repo in this session, tell the user
-and stop — do not silently fall back to a different repo.
+Operate on `marioplumbeer/obsidian` with the GitHub CLI (`gh`). Pass
+`--repo marioplumbeer/obsidian` (or the `repos/marioplumbeer/obsidian/...` API
+path) on **every** call, so nothing can land in the repo of the current
+session. Check `gh auth status` first; if `gh` is not authenticated, tell the
+user and stop.
 
-1. Determine the repo's default branch (`mcp__github__list_branches` or repo
-   metadata) — usually `main`.
-2. Create a branch off the default branch:
-   `mcp__github__create_branch` named `pump/YYYY-MM-DD-<slug>`.
-3. Commit the note to that branch with `mcp__github__create_or_update_file`
-   (single file) — path and content from the approved plan. Commit message:
-   `Add note: <title>`.
-4. Open the PR with `mcp__github__create_pull_request`:
-   - base = default branch, head = the new branch
-   - title: `Pump to Obsidian: <title>`
-   - body: short summary of what the note captures + a line noting it was
-     generated via the plumbeer-pump-to-obsidian skill.
+Write the approved note to a scratch file outside the vault checkout, then:
+
+1. Determine the default branch and its head commit:
+   ```
+   gh api repos/marioplumbeer/obsidian --jq .default_branch
+   SHA=$(gh api repos/marioplumbeer/obsidian/git/ref/heads/<default> --jq .object.sha)
+   ```
+2. Create the branch `pump/YYYY-MM-DD-<slug>`:
+   ```
+   gh api repos/marioplumbeer/obsidian/git/refs \
+     -f ref="refs/heads/pump/YYYY-MM-DD-<slug>" -f sha="$SHA"
+   ```
+3. Commit the note to that branch (single file), path and content from the
+   approved plan. Message: `Add note: <title>`. Single-quote the message so a
+   `$` in the title is not expanded:
+   ```
+   gh api -X PUT repos/marioplumbeer/obsidian/contents/<path> \
+     -f message='Add note: <title>' \
+     -f content="$(base64 < <scratch-file> | tr -d '\n')" \
+     -f branch="pump/YYYY-MM-DD-<slug>"
+   ```
+   When extending an existing note, add `-f sha=<current blob sha>` (from
+   `gh api repos/marioplumbeer/obsidian/contents/<path> --jq .sha`), or the
+   call fails.
+4. Open the PR (not a draft: Phase 4 merges it):
+   ```
+   gh pr create --repo marioplumbeer/obsidian --base <default> \
+     --head pump/YYYY-MM-DD-<slug> \
+     --title 'Pump to Obsidian: <title>' --body-file - <<'EOF'
+   <short summary of what the note captures>
+
+   Generated via the plumbeer-pump-to-obsidian skill.
+   EOF
+   ```
 
 Report the PR number and URL.
 
@@ -100,11 +124,18 @@ Report the PR number and URL.
 
 Once the PR is open (approval was already granted in Phase 2):
 
-1. Merge it with `mcp__github__merge_pull_request` (squash merge).
+1. Squash merge and delete the branch:
+   ```
+   gh pr merge <number> --repo marioplumbeer/obsidian --squash --delete-branch
+   ```
 2. If the merge is blocked (branch protection, required checks, conflicts),
    do **not** force it — report the blocker and the PR URL so the user can
    resolve or merge manually.
-3. On success, report: note path in the vault, PR URL, and merge commit.
+3. Confirm the result instead of assuming it:
+   ```
+   gh pr view <number> --repo marioplumbeer/obsidian --json state,mergeCommit
+   ```
+   On success, report: note path in the vault, PR URL, and merge commit.
 
 ## Gotchas
 
@@ -113,7 +144,7 @@ handling, citation rules, etc.) live in that source's reference file.
 
 - **Vault, not code repo.** The target is the Obsidian vault
   (`marioplumbeer/obsidian`), never the repo of the current coding session.
-  Confirm the GitHub tools point at the vault before writing.
+  Every `gh` call names `--repo marioplumbeer/obsidian` explicitly.
 - **Citation research is default, never a follow-up.** For any source with
   named people, companies, products, or figures, research and inline-link
   citations *before* presenting the plan, as the source's reference file
