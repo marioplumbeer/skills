@@ -2,19 +2,22 @@
 name: plumbeer-pump-to-obsidian
 description: >-
   Capture context from a source — the current Claude session (Claude Code,
-  cowork, or chat), or a YouTube video transcribed via yt-dlp — and push it as
-  a new note into Plumbeer's Obsidian vault on GitHub (marioplumbeer/obsidian).
-  Use when the user says "pump to obsidian", "save this to my vault/obsidian",
-  "send this session to my notes", "pump this video to obsidian", or pastes a
-  YouTube URL wanting it captured as a note. Always shows a plan for approval
-  before opening a PR, then auto-merges once approved.
+  cowork, or chat), a YouTube video transcribed via yt-dlp, or a web
+  article/newsletter post — and push it as a new note into Plumbeer's Obsidian
+  vault on GitHub (marioplumbeer/obsidian). Use when the user says "pump to
+  obsidian", "save this to my vault/obsidian", "send this session to my
+  notes", "pump this video/article to obsidian", or pastes a YouTube or
+  article URL wanting it captured as a note. Researches citations before
+  drafting. Always shows a plan for approval before opening a PR, then
+  auto-merges once approved.
 compatibility: >-
   Requires git, GitHub CLI (gh), and access to the GitHub MCP. Targets the
   marioplumbeer/obsidian repository; not suitable for other vaults. YouTube
-  sources additionally require yt-dlp installed and on PATH.
+  sources additionally require yt-dlp installed and on PATH. Article sources
+  require WebFetch (or the web-fetch agent) and WebSearch.
 metadata:
   author: plumbeer
-  version: "2.0"
+  version: "2.1"
   category: knowledge-management
 ---
 
@@ -46,8 +49,9 @@ duplicate that content.
 |---|---|---|
 | Claude session (default) | No other source is named | [references/session-source.md](references/session-source.md) |
 | YouTube video | User gives a YouTube URL, or asks to "pump this video" | [references/youtube-source.md](references/youtube-source.md) |
+| Web article / newsletter | User gives an article or newsletter URL (any non-YouTube web page), or asks to "pump this article/post" | [references/article-source.md](references/article-source.md) |
 
-Adding a new source type later (a blog post, a PDF, a podcast feed) means
+Adding a new source type later (a PDF, a podcast feed) means
 adding one row here and one new `references/<source>-source.md` file — never
 grow this file inline with another source's steps.
 
@@ -60,7 +64,9 @@ repo. The plan must state:
 1. **Target**: repo (`marioplumbeer/obsidian`), branch name, and file path.
 2. **Filename**: per the source reference file's Destination section.
 3. **Preview**: the full note content (frontmatter + body) so the user sees
-   exactly what lands in the vault.
+   exactly what lands in the vault, with citations already inline.
+4. **Citations**: each link marked *from the source* or *found independently*,
+   plus anything left unlinked because no credible source was found.
 
 Before drafting, skim the vault's `README.md` and existing folder structure
 (`people/`, `leadership/`, `startups/`, etc.) so filenames, folders, and tags
@@ -108,6 +114,11 @@ handling, citation rules, etc.) live in that source's reference file.
 - **Vault, not code repo.** The target is the Obsidian vault
   (`marioplumbeer/obsidian`), never the repo of the current coding session.
   Confirm the GitHub tools point at the vault before writing.
+- **Citation research is default, never a follow-up.** For any source with
+  named people, companies, products, or figures, research and inline-link
+  citations *before* presenting the plan, as the source's reference file
+  describes. Do not wait for the user to ask, and do not present a plan whose
+  names and numbers are unlinked "pending research".
 - **No secrets.** Strip API keys, tokens, passwords, and private credentials
   from code/command snippets before they go into the note.
 - **Faithful capture.** Record what the source actually produced. If a
