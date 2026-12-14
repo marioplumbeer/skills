@@ -785,6 +785,37 @@ def dedupe_by_video_id(tracks):
     return deduped, dupes
 
 
+DESCRIPTION_FOOTER = (
+    "your playlist, engineered like big tech\n\n"
+    "References\n\n"
+    "* Playlist Builder: https://github.com/marioplumbeer/skills/tree/main/.agents/skills/plumbeer-music-producer-playlist\n"
+    "* Engineer: https://www.linkedin.com/in/marioplumbeer/\n"
+    "* Plumbeer: https://plumbeer.com.br/"
+)
+
+
+def build_default_description(plan):
+    """Describe what the playlist contains (seed, producers or albums, ranking,
+    build date), followed by the fixed plumbeer footer."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    lines = []
+    if plan.get("producers"):
+        filters = plan.get("filters", {})
+        names = ", ".join(p["producer"] for p in plan["producers"] if "tracks" in p)
+        excluded = ", ".join(filters.get("exclude_artists") or [])
+        if excluded:
+            lines.append(f"Producers behind {excluded}'s songs, with {excluded}'s own tracks excluded.")
+        lines.append(f"Producers: {names}")
+        sort_label = "ranked by YouTube views" if filters.get("sort") == "popular" else "newest first"
+        lines.append(f"Up to {filters.get('count')} tracks each, {sort_label}. Credits verified on Genius.")
+    else:
+        names = ", ".join(a["album"] for a in plan.get("albums", []) if "tracks" in a)
+        lines.append(f"Albums: {names}")
+        lines.append("Full tracklists in album order, sourced from Genius.")
+    lines.append(f"Built {today}.")
+    return "\n".join(lines) + "\n\n" + DESCRIPTION_FOOTER
+
+
 def cmd_execute(args):
     token_info = get_access_token(args)
     access_token = token_info["access_token"]
@@ -815,13 +846,7 @@ def cmd_execute(args):
         base_title = args.title or default_title
         title = base_title[: 150 - len(title_suffix)] + title_suffix
 
-        default_description = (
-            "your playlist, engineered like big tech\n\n"
-            "References\n\n"
-            "* Playlist Builder: https://github.com/marioplumbeer/skills/tree/main/.agents/skills/plumbeer-music-producer-playlist\n"
-            "* Engineer: https://www.linkedin.com/in/marioplumbeer/\n"
-            "* Plumbeer: https://plumbeer.com.br/"
-        )
+        default_description = build_default_description(plan)
         description = (args.description or default_description)[:5000]
         try:
             resp = requests.post(
