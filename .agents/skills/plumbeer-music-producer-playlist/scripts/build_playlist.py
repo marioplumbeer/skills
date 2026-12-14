@@ -785,6 +785,43 @@ def dedupe_by_video_id(tracks):
     return deduped, dupes
 
 
+DESCRIPTION_TAGLINE = "your playlist, engineered like big tech"
+DESCRIPTION_REFERENCES = (
+    "REFERENCES\n"
+    "* Playlist Builder: https://github.com/marioplumbeer/skills/tree/main/.agents/skills/plumbeer-music-producer-playlist\n"
+    "* Engineer: https://www.linkedin.com/in/marioplumbeer/\n"
+    "* Plumbeer: https://plumbeer.com.br/"
+)
+
+
+def build_default_description(plan):
+    """Three sections: what is in the playlist, how it was built, references.
+    Wording follows the plan's inputs (excluded seed artist, count, sort,
+    producer vs. album flow)."""
+    built = f"Built {datetime.now(timezone.utc).date().isoformat()}."
+    if plan.get("producers"):
+        filters = plan.get("filters", {})
+        names = ", ".join(p["producer"] for p in plan["producers"] if "tracks" in p)
+        excluded = ", ".join(filters.get("exclude_artists") or [])
+        if excluded:
+            intro = f"Producers behind {excluded}'s songs, {excluded}'s own tracks excluded."
+        else:
+            intro = "Songs credited to these producers."
+        sort_label = "ranked by YouTube views" if filters.get("sort") == "popular" else "newest first"
+        contents = f"{intro}\n{names}"
+        built_by = f"Top {filters.get('count')} per producer, {sort_label}.\nCredits verified on Genius. {built}"
+    else:
+        names = ", ".join(a["album"] for a in plan.get("albums", []) if "tracks" in a)
+        contents = f"Full albums.\n{names}"
+        built_by = f"Tracklists in album order, sourced from Genius. {built}"
+    return (
+        f"WHAT'S IN IT\n{contents}\n\n"
+        f"HOW IT WAS BUILT\n{built_by}\n\n"
+        f"{DESCRIPTION_TAGLINE}\n\n"
+        f"{DESCRIPTION_REFERENCES}"
+    )
+
+
 def cmd_execute(args):
     token_info = get_access_token(args)
     access_token = token_info["access_token"]
@@ -815,13 +852,7 @@ def cmd_execute(args):
         base_title = args.title or default_title
         title = base_title[: 150 - len(title_suffix)] + title_suffix
 
-        default_description = (
-            "your playlist, engineered like big tech\n\n"
-            "References\n\n"
-            "* Playlist Builder: https://github.com/marioplumbeer/skills/tree/main/.agents/skills/plumbeer-music-producer-playlist\n"
-            "* Engineer: https://www.linkedin.com/in/marioplumbeer/\n"
-            "* Plumbeer: https://plumbeer.com.br/"
-        )
+        default_description = build_default_description(plan)
         description = (args.description or default_description)[:5000]
         try:
             resp = requests.post(
