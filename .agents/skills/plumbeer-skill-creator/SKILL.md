@@ -1,11 +1,13 @@
 ---
 name: plumbeer-skill-creator
 description: >-
-  Create a new agent skill following Plumbeer's philosophy and best practices. Use when you
-  need to author a new skill or understand how to structure one. Walks you through a
+  Create or update an agent skill following Plumbeer's philosophy and best practices. Use when
+  you need to author a new skill, change an existing one, or understand how to structure one. Walks you through a
   four-step process: foundational scaffolding, external specifications, Plumbeer's principles,
   and crafting the final content. Follow the three-pass approach for best results.
-compatibility: Works in any Claude environment. No external tools required.
+compatibility: >-
+  Hard dependency on the anthropic-skills:skill-creator skill (invoked via the
+  Skill tool) — do not use this skill if it is unavailable.
 metadata:
   author: plumbeer
   version: "1.0"
@@ -20,12 +22,18 @@ Create agent skills following Plumbeer's philosophy and best practices.
 
 ## Step 1: Start with /skill-creator (Foundation)
 
-Run the `/skill-creator` skill in Claude Code or Claude app. It handles:
+Invoke Anthropic's skill-creator with the Skill tool. Do not write or edit `SKILL.md` by hand first: reading these steps is not running them.
+
+```
+Skill(skill: "anthropic-skills:skill-creator", args: "<new skill: what it should do | existing skill: its path, and 'improve it, do not create a new one'>")
+```
+
+It handles:
 - Skill scaffolding (directory, SKILL.md)
 - YAML frontmatter validation
 - Basic instruction structure
 
-Don't skip this step. The scaffolding matters.
+When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
 
 ---
 
@@ -122,6 +130,7 @@ Once you've applied Steps 1–3, write the skill instruction with these substeps
 8. **Validate and iterate** — Run through with a test user. Watch for confusion.
 
 9. **Create a PR** — Clear use cases in description. Link to why this skill matters.
+
 
 ---
 
