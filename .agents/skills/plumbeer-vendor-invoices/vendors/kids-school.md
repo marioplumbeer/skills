@@ -45,12 +45,12 @@ document.body.appendChild(a); a.click(); a.remove();
 ```
 
 2. Move the new file from `~/Downloads` into an empty temp folder.
-3. `swift <skill folder>/scripts/html2pdf.swift <temp>/kids-school-boleto.html <target>.pdf https://sisalu.com.br/api/tutorweb/boleto/ver` (macOS only; it never overwrites).
+3. `mkdir -p` the target folder (the script does not create it), then run `swift <skill folder>/scripts/html2pdf.swift <temp>/kids-school-boleto.html <target>.pdf https://sisalu.com.br/api/tutorweb/boleto/ver` (macOS only; it never overwrites).
 4. Delete the temp HTML (it holds personal data) and close the boleto tab.
 
 - Target name: `YYYY-MM-<type>.pdf` (due month; type = `mensalidade`, `periodo-alimentacao`, `matricula`), then `_2` if taken.
 - Payment codes: barcode and typeable line on the boleto. No Pix seen. Offer only; never pay.
-- Verify with `pdftotext`: due date, value, and the month named in **Instruções**. Look at the rendered page once to confirm the barcode is there.
+- Verify with `pdftotext`: due date, value, and the month named in **Instruções**. Look at every rendered PDF to confirm the barcode is there: a failed image still exits 0.
 - The boleto may show a discounted total until the due date: report both values.
 
 ## Quirks
