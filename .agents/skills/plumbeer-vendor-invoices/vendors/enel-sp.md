@@ -4,17 +4,17 @@ Electricity distributor, São Paulo state, Brazil. Portal language: Portuguese. 
 
 ## Portal facts
 
-- **Logged-in home**: `https://www.enel.com.br/pt-saopaulo/private-area/home.html`. Logged in = shows the user's name and "N/10 Instalações". Only "Olá" with no name = not usable (see Account problem).
+- **Logged-in home**: `https://www.enel.com.br/pt-saopaulo/private-area/home.html`. Logged in = shows the user's name and "N/M Instalações". Only "Olá" with no name = not usable (see Account problem).
 - **Login**: `https://www.enel.com.br/pt-saopaulo/login.html` (email or celular + password, hCaptcha). User does it. Lockout after 10 failed attempts.
 - **Account unit**: *instalação* (installation number, 10 digits).
 - **No no-login route** exists on the official site (checked the 2ª via page). Third-party guides describing a CPF-only flow were not found on enel.com.br.
 
 ## Accounts
 
-- List: `/pt-saopaulo/private-area/home/installations.html`. Wait 6+ s. The list shows 7 until you scroll and click **Ver mais**.
+- List: `/pt-saopaulo/private-area/home/installations.html`. Wait 6+ s. The list shows only the first few until you scroll and click **Ver mais**.
 - "Active" = status **Ligada**. Others show **Inativa**.
 - The same installation number can appear twice, once Ligada and once Inativa. Select the Ligada row.
-- The home page defaults to installation "1/10", which is not necessarily the one wanted. Always choose from the list.
+- The home page defaults to installation "1/M", which is not necessarily the one wanted. Always choose from the list.
 
 ## Bills
 
@@ -41,10 +41,10 @@ Electricity distributor, São Paulo state, Brazil. Portal language: Portuguese. 
 - First load after login can spin for several seconds.
 - Reject the cookie banner (Reject All).
 
-## Account problem (seen once)
+## Account problem (known failure mode)
 
 After login the home page spins forever; console shows `Cannot read properties of null (reading 'enel_id')` / `'ANLAGE'`; `sessionStorage.alertMergeLogin` says Enel found a duplicate registration and to call **0800-7272-120** for a "unificação de cadastro". Logging in with the other identifier (email vs phone) loaded the account. Tell the user; do not retry logins.
 
 ## Verified vs not verified
 
-Verified live (Dec 2026): login check, Ligada selection, Contas list with statuses, PENDENTE detail page, PDF download to `~/Downloads` with no popup, PDF content (month and due date). Not verified: Carregar mais, custom output folder, installations beyond the first two active ones, FATURA NEGOCIADA detail page.
+Verified live (Dec 2026): login check, Ligada selection, Contas list with statuses, PENDENTE detail page, PDF download to `~/Downloads` with no popup, PDF content (month and due date). Not verified: Carregar mais, custom output folder, installations other than the active ones tested, FATURA NEGOCIADA detail page.
