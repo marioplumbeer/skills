@@ -5,7 +5,9 @@ description: >-
   you need to author a new skill, change an existing one, or understand how to structure one. Walks you through a
   four-step process: foundational scaffolding, external specifications, Plumbeer's principles,
   and crafting the final content. Follow the three-pass approach for best results.
-compatibility: Works in any Claude environment. No external tools required.
+compatibility: >-
+  Hard dependency on the anthropic-skills:skill-creator skill (invoked via the
+  Skill tool) — do not use this skill if it is unavailable.
 metadata:
   author: plumbeer
   version: "1.0"
@@ -31,7 +33,7 @@ It handles:
 - YAML frontmatter validation
 - Basic instruction structure
 
-The skill must be in your skill list. If it is not, stop and tell the user; do not continue without it. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
+When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
 
 ---
 
