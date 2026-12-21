@@ -40,9 +40,9 @@ Explored (Dec 2026), no boleto found for it without the prepayment flow:
 - So the portal's only visible way to a boleto for parcel 01 is **Antecipar parcela**. It builds a prepayment boleto at the discounted value, not the plain parcel bill. Its screen is described below.
 - Not explored: the home card's **Pagar parcela**.
 
-**Antecipar parcela screen** (opened, nothing generated): "Detalhes do boleto" with a **Vencimento do boleto** date field (allowed range: today to the parcel's real due date), the value, and **Gerar boleto**. The default date is today and shows the discounted value. Typing the parcel's real due date into the field changes the value to the plain parcel amount, **no discount**. So a boleto for the plain bill = Antecipar parcela → set the due date to the parcel's real due date → Gerar boleto. What happens after Gerar boleto (PDF, modal, download button) is **not verified**.
+**Antecipar parcela screen** (opened, nothing generated): "Detalhes do boleto" with a **Vencimento do boleto** date field (allowed range: today to the parcel's real due date), the value, and **Gerar boleto**. The default date is today and shows the discounted value. Typing the parcel's real due date into the field changes the value to the plain parcel amount, **no discount**. Tested end to end once (Dec 2026, logged in, parcel shown as open, date set to the real due date, plain value shown): **Gerar boleto returned a modal "(erro 24) Algo deu errado"** telling the user to refresh, or to call the Central de Relacionamento (capitals and metro areas 4004 9090, elsewhere 0800 722 9090, Mon to Fri 8h to 20h) or use WhatsApp to get the boleto. **No file was saved.** The user had already paid that parcel outside the portal, which may be why; this is **not verified**. Not retried, since each click may register a request on Santander's side.
 
-Rule: do not click Antecipar parcela or Pagar parcela on your own. If the user needs parcel 01, tell them it is not in the carnê, name the Antecipar route and the discount, and ask.
+Rule: treat this route as **not working**. Do not click Antecipar parcela, Gerar boleto or Pagar parcela on your own. If the user needs the current parcel and it is not in the carnê, tell them, mention the Central/WhatsApp fallback from the error modal, and ask.
 
 The contract number is shown under Detalhes do contrato (`#/contrato/detalhes`); use it as the `<account>` folder name. It also appears as the boleto "nosso número"/document number. Do not write it into skill files.
 
@@ -58,4 +58,4 @@ None seen.
 
 ## Verified vs not verified
 
-Verified live (Dec 2026): non-correntista login redirect, home card, Principais Serviços menu, parcel list page, Emitir carnê modal, PDF save to `~/Downloads` with no popup, PDF content (all parcels except the current one). Not verified: parcel 01 / Pagar parcela, Parcelas pagas, Comprovante de pagamento, multiple contracts, correntista login, the contract number.
+Verified live (Dec 2026): non-correntista login redirect, home card, Principais Serviços menu, parcel list page, Emitir carnê modal, PDF save to `~/Downloads` with no popup, PDF content (all parcels except the current one). Tested and failed: current parcel via Antecipar → Gerar boleto (erro 24, no file). Not verified: whether that works for a parcel that is actually unpaid, Pagar parcela, Parcelas pagas, Comprovante de pagamento, multiple contracts, correntista login, the contract number.

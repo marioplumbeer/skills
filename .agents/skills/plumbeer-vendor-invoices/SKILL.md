@@ -21,7 +21,7 @@ One procedure, one file per vendor. The procedure below is vendor-neutral; every
 |---|---|---|
 | Enel São Paulo (electricity, Brazil) | [vendors/enel-sp.md](vendors/enel-sp.md) | Validated live end to end |
 | Honda Serviços Financeiros (vehicle financing, Brazil) | [vendors/honda.md](vendors/honda.md) | Validated live end to end |
-| Santander Financiamentos (vehicle financing, Brazil) | [vendors/santander.md](vendors/santander.md) | Carnê (parcels after the current one) validated; current parcel via the Antecipar screen, see file |
+| Santander Financiamentos (vehicle financing, Brazil) | [vendors/santander.md](vendors/santander.md) | Carnê (parcels after the current one) validated; current parcel not obtainable via the portal (Gerar boleto failed), see file |
 
 Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a download for an unlisted vendor.
 
