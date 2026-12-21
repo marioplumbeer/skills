@@ -1,6 +1,6 @@
 ---
 name: plumbeer-vendor-invoices
-description: Download unpaid vendor invoices (utilities, telecom, services) from a vendor's customer portal as PDFs and file them on disk. Use when the user asks to pull, fetch, download or save invoices, bills, "contas", boletos or "2ª via" from a named vendor (Enel SP, Honda Serviços Financeiros and Santander Financiamentos are supported; see vendors/). Defaults to active accounts and unpaid bills only. Drives the user's Chrome; the user logs in.
+description: Download unpaid vendor invoices as PDFs from a vendor's customer portal (utilities, telecom, vehicle financing, subscriptions) and file them on disk as <vendor>/<account>/YYYY-MM.pdf. Use whenever the user wants to pull, fetch, grab, download or save a bill, invoice, fatura, "conta de luz", boleto, parcela or "2ª via" from a named vendor, even without saying "skill" or naming the portal. Supported now: Enel SP, Honda Serviços Financeiros, Santander Financiamentos; any other vendor goes through "Adding a vendor", never improvised. Drives the user's Chrome (the user logs in), defaults to active accounts and unpaid bills, and never pays, prepays or changes account state.
 ---
 
 # Vendor invoices
@@ -21,12 +21,12 @@ Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a dow
 
 - **Vendor**: required. Match it to a file above; if ambiguous, ask.
 - **Account(s)**: optional (installation, contract, customer number). Default: every account the vendor file defines as active. Never rely on the portal's default account.
-- **Output folder**: default `~/Downloads/plumbeer-vendor-invoices/`. Files go to `<folder>/<vendor>/<account>/YYYY-MM.pdf`. Offer a custom folder in the plan.
+- **Output folder**: default `~/Downloads/plumbeer-vendor-invoices/`. Files go to `<folder>/<vendor>/<account>/YYYY-MM.pdf` (month = due-date month). If one PDF holds several bills, name it by its real range, as the vendor file says. Offer a custom folder in the plan.
 - **Scope**: default unpaid only (statuses the vendor file marks as "download"). Paid or negotiated bills only when the user asks by name.
 
 ## Use Chrome, not the built-in browser
 
-Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSearch call. Its downloads land in `~/Downloads` without a popup (validated for Enel). Built-in pane saving was inconsistent.
+Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSearch call. Its downloads land in `~/Downloads` without a popup (validated for every vendor above). Built-in pane saving was inconsistent.
 
 ## Procedure
 
@@ -51,5 +51,5 @@ Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSea
 
 1. Copy [vendors/_template.md](vendors/_template.md) to `vendors/<vendor-slug>.md`.
 2. With the user logged in, walk the real portal in Chrome and fill the template from what you see. Record the exact labels and URLs.
-3. Validate end to end on a real unpaid bill: download, `file` check, content check. The user must approve the download first.
+3. Validate end to end on a real unpaid bill: download, `file` check, content check. Downloading is covered by the standing permission in step 5; if the only route to the bill is a flow that pays, prepays or changes state, stop and ask.
 4. Mark each step verified or not verified, add the vendor to the table above, and tell the user.
