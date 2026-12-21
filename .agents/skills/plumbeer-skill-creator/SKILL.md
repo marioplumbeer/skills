@@ -99,7 +99,7 @@ For autonomous operations (PR merges, file writes, commits):
 
 This prevents accidental commits, secret leaks, or bad merges.
 
-**Exception:** if the user has already granted a standing permission for a specific, bounded operation (for example "downloading invoices needs no confirmation"), write that permission into the skill and skip the prompt for that operation only. Anything outside its bounds, and anything that pays, deletes or changes state, still asks.
+**Exception:** if the user has already granted a standing permission for a specific, bounded operation (for example "writing files to the output folder needs no confirmation"), write that permission into the skill and skip the prompt for that operation only. Anything outside its bounds, and anything that pays, deletes or changes state, still asks.
 
 ### Principle 6: Moderate detail is your target
 
