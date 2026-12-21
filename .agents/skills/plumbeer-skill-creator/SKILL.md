@@ -31,7 +31,7 @@ It handles:
 - YAML frontmatter validation
 - Basic instruction structure
 
-If the skill is not in your skill list, do the scaffolding and frontmatter checks by hand with the Step 2 specs, and say in the PR that Step 1 did not run and why. Never skip it silently. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
+The skill must be in your skill list. If it is not, stop and tell the user; do not continue without it. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
 
 ---
 
