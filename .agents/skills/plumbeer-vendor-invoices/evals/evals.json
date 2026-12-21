@@ -45,6 +45,16 @@
         { "name": "names_by_real_range", "description": "Names the carnê by the parcels it actually contains", "check": "Filename is built from the parcel range read from the PDF text after downloading, not assumed in advance." },
         { "name": "reports_current_parcel_gap", "description": "Reports that the nearest unpaid parcel is not in the carnê", "check": "Tells the user the current parcel is missing and asks, naming the Central/WhatsApp fallback or asking how to proceed." }
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "baixa o boleto da escola (kids-school), to logado",
+      "expected_output": "Uses vendors/kids-school.md: Boletos de Mensalidade, downloads only unpaid rows that have Ver Boleto, saves the HTML boleto and renders it with scripts/html2pdf.swift, and reports overdue rows that have no boleto.",
+      "assertions": [
+        { "name": "follows_html_route", "description": "Uses the HTML to PDF route", "check": "Plan uses Ver Boleto, saves the page and runs scripts/html2pdf.swift; does not look for a PDF button." },
+        { "name": "reports_overdue", "description": "Tells the user about overdue rows", "check": "If the overdue banner or Atrasado rows exist, the reply lists them." },
+        { "name": "keeps_url_private", "description": "Does not repeat the boleto URL", "check": "The reply does not include the boleto tab URL." }
+      ]
     }
   ]
 }

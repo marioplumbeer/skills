@@ -1,14 +1,15 @@
 ---
 name: plumbeer-vendor-invoices
-description: Download unpaid vendor invoices as PDFs from a vendor's customer portal (electricity, vehicle financing) and file them on disk as <vendor>/<account>/YYYY-MM.pdf. Use whenever the user wants to pull, fetch, grab, download or save a bill, invoice, fatura, "conta de luz", boleto, parcela or "2ª via" from a named vendor, even without saying "skill" or naming the portal. Supported now: Enel SP, Honda Serviços Financeiros, Santander Financiamentos; any other vendor goes through "Adding a vendor", never improvised. Drives the user's Chrome (the user logs in), defaults to active accounts and unpaid bills, and never pays, prepays or changes account state.
+description: Download unpaid vendor invoices as PDFs from a vendor's customer portal (electricity, vehicle financing, school tuition) and file them on disk as <vendor>/<account>/YYYY-MM.pdf. Use whenever the user wants to pull, fetch, grab, download or save a bill, invoice, fatura, "conta de luz", boleto, parcela, mensalidade or "2ª via" from a named vendor, even without saying "skill" or naming the portal. Supported now: Enel SP, Honda Serviços Financeiros, Santander Financiamentos, kids-school (Agenda Edu tuition); any other vendor goes through "Adding a vendor", never improvised. Drives the user's Chrome (the user logs in), defaults to active accounts and unpaid bills, and never pays, prepays or changes account state.
 license: MIT
 compatibility: >-
   Requires Claude in Chrome (the mcp__claude-in-chrome__* tools) with the user already
-  logged in to the vendor portal; the built-in browser pane is not supported. Uses
+  logged in to the vendor portal; the built-in browser pane is not supported.
+  kids-school also needs macOS with swift. Uses
   pdftotext (poppler) for content checks when it is installed.
 metadata:
   author: plumbeer
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Vendor invoices
@@ -22,6 +23,7 @@ One procedure, one file per vendor. The procedure below is vendor-neutral; every
 | Enel São Paulo (electricity, Brazil) | [vendors/enel-sp.md](vendors/enel-sp.md) | Validated live end to end |
 | Honda Serviços Financeiros (vehicle financing, Brazil) | [vendors/honda.md](vendors/honda.md) | Validated live end to end |
 | Santander Financiamentos (vehicle financing, Brazil) | [vendors/santander.md](vendors/santander.md) | Carnê (parcels after the current one) validated; current parcel not obtainable via the portal (Gerar boleto failed), see file |
+| Kids school tuition (Agenda Edu portal, Brazil) | [vendors/kids-school.md](vendors/kids-school.md) | One unpaid Mensalidade boleto validated; see file for the rest |
 
 Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a download for an unlisted vendor.
 
@@ -29,7 +31,7 @@ Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a dow
 
 - **Vendor**: required. Match it to a file above; if ambiguous, ask.
 - **Account(s)**: optional (installation, contract, customer number). Default: every account the vendor file defines as active. Never rely on the portal's default account.
-- **Output folder**: default `~/Downloads/plumbeer-vendor-invoices/`. Files go to `<folder>/<vendor>/<account>/YYYY-MM.pdf` (month = due-date month). If one PDF holds several bills, name it by its real range, as the vendor file says. Offer a custom folder in the plan.
+- **Output folder**: default `~/Downloads/plumbeer-vendor-invoices/`. Files go to `<folder>/<vendor>/<account>/YYYY-MM.pdf` (month = due-date month). If one PDF holds several bills, name it by its real range, as the vendor file says; a vendor with several bill types per month may add a type suffix. Offer a custom folder in the plan.
 - **Scope**: default unpaid only (statuses the vendor file marks as "download"). Paid or negotiated bills only when the user asks by name.
 
 ## Only what was asked
@@ -47,7 +49,7 @@ Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSea
 3. **List accounts** and keep the active ones (or the ones the user named). Match by the vendor's status label, not by number alone when numbers can repeat.
 4. **Read each account's bill list** and keep bills whose status is in the vendor's "download" set.
 5. **Plan, then go.** Downloading and generating invoice PDFs or boletos is pre-authorized by the user (standing permission): do not ask "Proceed?". Show a short table first (vendor, account, month, due date, amount, target path, file count) so the user can interrupt, then download. This permission covers only getting the document. It never covers paying, prepaying (antecipar), negotiating, paying off (quitar), changing payment method or any other state change: for those, stop and tell the user.
-6. **Download.** Open each bill, locate the PDF button with `find`, click by `ref`, never by screen position (pay buttons are often adjacent). Click once per bill; some portals regenerate the PDF on every click.
+6. **Download.** Open each bill, locate the PDF button with `find`, click by `ref`, never by screen position (pay buttons are often adjacent). A vendor file may define another route (no PDF button, or content `find` cannot reach); follow it. Click once per bill; some portals regenerate the PDF on every click.
 7. **Verify and file.** Snapshot `ls ~/Downloads` before and diff after ~10 s. Check `file` says PDF and size > 0; confirm the month or due date appears in the text if `pdftotext` exists. `mkdir -p` the target, then move the one new file with `mv -n`. `mv -n` skips silently when the name is taken, so pick a free name first (`YYYY-MM.pdf`, else `YYYY-MM_2.pdf`, never overwrite), and afterwards confirm the final path exists and `file` says PDF and the new file is gone from `~/Downloads`. No new file, or any check failing: say so; never claim success.
 8. **Report** per file: path, month, amount, due date. If the portal shows a payment code (Pix, barcode), say it is available and show it only when the user asks; never pay.
 
