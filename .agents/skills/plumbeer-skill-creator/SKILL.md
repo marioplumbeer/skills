@@ -30,7 +30,6 @@ It handles:
 - Skill scaffolding (directory, SKILL.md)
 - YAML frontmatter validation
 - Basic instruction structure
-- Trigger evals and description tuning (needs a working `claude -p`; if it fails with a 401, ask the user to re-authenticate, and record the trigger test as not run)
 
 If the skill is not in your skill list, do the scaffolding and frontmatter checks by hand with the Step 2 specs, and say in the PR that Step 1 did not run and why. Never skip it silently. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
 
@@ -138,7 +137,6 @@ Do not open the PR until every line is true or is stated in the PR body as not d
 
 - [ ] Step 1 ran: `anthropic-skills:skill-creator` was invoked via the Skill tool. Say what it changed.
 - [ ] `make validate file=.agents/skills/<name>/SKILL.md` and `make test` pass.
-- [ ] Trigger test ran (about 10 should-trigger and 10 near-miss queries), or the PR says it did not and why.
 - [ ] `name` and directory start with `plumbeer-`.
 - [ ] No personal data (names, document or account numbers, amounts) in any skill file.
 - [ ] The PR body lists what was verified and what was not.
