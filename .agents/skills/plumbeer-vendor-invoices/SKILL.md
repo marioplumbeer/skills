@@ -32,6 +32,10 @@ Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a dow
 - **Output folder**: default `~/Downloads/plumbeer-vendor-invoices/`. Files go to `<folder>/<vendor>/<account>/YYYY-MM.pdf` (month = due-date month). If one PDF holds several bills, name it by its real range, as the vendor file says. Offer a custom folder in the plan.
 - **Scope**: default unpaid only (statuses the vendor file marks as "download"). Paid or negotiated bills only when the user asks by name.
 
+## Only what was asked
+
+This skill gets documents. It acts only on a request to fetch, download or save an invoice. If the user asks to pay, prepay, negotiate, pay off, change the payment method or anything else that changes state, do not start the procedure: say you cannot do that, say you can fetch the PDF or show the payment code so they can pay themselves, and wait for their answer. The standing permission in step 5 is for the fetch they asked for, not for a fetch they did not ask for.
+
 ## Use Chrome, not the built-in browser
 
 Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSearch call. Its downloads land in `~/Downloads` without a popup (validated for every vendor above). Built-in pane saving was inconsistent.
@@ -45,7 +49,7 @@ Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSea
 5. **Plan, then go.** Downloading and generating invoice PDFs or boletos is pre-authorized by the user (standing permission): do not ask "Proceed?". Show a short table first (vendor, account, month, due date, amount, target path, file count) so the user can interrupt, then download. This permission covers only getting the document. It never covers paying, prepaying (antecipar), negotiating, paying off (quitar), changing payment method or any other state change: for those, stop and tell the user.
 6. **Download.** Open each bill, locate the PDF button with `find`, click by `ref`, never by screen position (pay buttons are often adjacent). Click once per bill; some portals regenerate the PDF on every click.
 7. **Verify and file.** Snapshot `ls ~/Downloads` before and diff after ~10 s. Check `file` says PDF and size > 0; confirm the month or due date appears in the text if `pdftotext` exists. `mkdir -p` the target, then move the one new file with `mv -n`. `mv -n` skips silently when the name is taken, so pick a free name first (`YYYY-MM.pdf`, else `YYYY-MM_2.pdf`, never overwrite), and afterwards confirm the final path exists and `file` says PDF and the new file is gone from `~/Downloads`. No new file, or any check failing: say so; never claim success.
-8. **Report** per file: path, month, amount, due date. Offer payment codes (Pix, barcode) if the portal shows them; never pay.
+8. **Report** per file: path, month, amount, due date. If the portal shows a payment code (Pix, barcode), say it is available and show it only when the user asks; never pay.
 
 ## Guardrails (all vendors)
 

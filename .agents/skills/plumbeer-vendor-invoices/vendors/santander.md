@@ -28,7 +28,7 @@ Vehicle financing, Brazil. Portal language: Portuguese. Slug: `santander`.
 1. From any logged-in page: **Principais Serviços → Boletos → Emitir carnê**. A "Carnê" modal opens with a preview and **Salvar em PDF**.
 2. Click **Salvar em PDF** by ref (it is a generic element, not a button role). Chrome saves `Carne.pdf` to `~/Downloads` with no popup.
 3. Observed: 18 pages, ~139 KB, **35 boletos, every parcel except the current one (parcel 01 of the contract tested)**, two per page. **Parcel 01 is not in the carnê.** The modal preview shows only the first few parcels; read the PDF, not the modal.
-4. Verify with `pdftotext`: lines `PARCELA/PLANO NN/36`, `VENCIMENTO dd/mm/yyyy`, amounts. Name the file by its real range (for example `carne_parcelas-02-a-36.pdf`), never by what the preview showed.
+4. Verify with `pdftotext`: lines `PARCELA/PLANO NN/36`, `VENCIMENTO dd/mm/yyyy`, amounts. Name the file by its real range (`carne_parcelas-<first>-a-<last>.pdf`, using the first and last parcel numbers read from the PDF), never by what the preview showed.
 
 ## Gap: the next parcel
 
