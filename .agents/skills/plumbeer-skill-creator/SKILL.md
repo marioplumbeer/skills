@@ -1,8 +1,8 @@
 ---
 name: plumbeer-skill-creator
 description: >-
-  Create a new agent skill following Plumbeer's philosophy and best practices. Use when you
-  need to author a new skill or understand how to structure one. Walks you through a
+  Create or update an agent skill following Plumbeer's philosophy and best practices. Use when
+  you need to author a new skill, change an existing one, or understand how to structure one. Walks you through a
   four-step process: foundational scaffolding, external specifications, Plumbeer's principles,
   and crafting the final content. Follow the three-pass approach for best results.
 compatibility: Works in any Claude environment. No external tools required.
@@ -20,12 +20,19 @@ Create agent skills following Plumbeer's philosophy and best practices.
 
 ## Step 1: Start with /skill-creator (Foundation)
 
-Run the `/skill-creator` skill in Claude Code or Claude app. It handles:
+Invoke Anthropic's skill-creator with the Skill tool. Do not write or edit `SKILL.md` by hand first: reading these steps is not running them.
+
+```
+Skill(skill: "anthropic-skills:skill-creator", args: "<new skill: what it should do | existing skill: its path, and 'improve it, do not create a new one'>")
+```
+
+It handles:
 - Skill scaffolding (directory, SKILL.md)
 - YAML frontmatter validation
 - Basic instruction structure
+- Trigger evals and description tuning (needs a working `claude -p`; if it fails with a 401, ask the user to re-authenticate, and record the trigger test as not run)
 
-Don't skip this step. The scaffolding matters.
+If the skill is not in your skill list, stop and tell the user. Do not substitute hand-written scaffolding. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
 
 ---
 
@@ -121,7 +128,22 @@ Once you've applied Steps 1–3, write the skill instruction with these substeps
 
 8. **Validate and iterate** — Run through with a test user. Watch for confusion.
 
-9. **Create a PR** — Clear use cases in description. Link to why this skill matters.
+9. **Pass the gate, then create a PR** — see below. Clear use cases in description. Link to why this skill matters.
+
+---
+
+## Gate: before opening the PR
+
+Do not open the PR until every line is true or is stated in the PR body as not done, with the reason:
+
+- [ ] Step 1 ran: `anthropic-skills:skill-creator` was invoked via the Skill tool. Say what it changed.
+- [ ] `make validate file=.agents/skills/<name>/SKILL.md` and `make test` pass.
+- [ ] Trigger test ran (about 10 should-trigger and 10 near-miss queries), or the PR says it did not and why.
+- [ ] `name` and directory start with `plumbeer-`.
+- [ ] No personal data (names, document or account numbers, amounts) in any skill file.
+- [ ] The PR body lists what was verified and what was not.
+
+An unchecked line is reported, never silently dropped.
 
 ---
 
