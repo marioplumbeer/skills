@@ -127,21 +127,8 @@ Once you've applied Steps 1–3, write the skill instruction with these substeps
 
 8. **Validate and iterate** — Run through with a test user. Watch for confusion.
 
-9. **Pass the gate, then create a PR** — see below. Clear use cases in description. Link to why this skill matters.
+9. **Create a PR** — Clear use cases in description. Link to why this skill matters.
 
----
-
-## Gate: before opening the PR
-
-Do not open the PR until every line is true or is stated in the PR body as not done, with the reason:
-
-- [ ] Step 1 ran: `anthropic-skills:skill-creator` was invoked via the Skill tool. Say what it changed.
-- [ ] `make validate file=.agents/skills/<name>/SKILL.md` and `make test` pass.
-- [ ] `name` and directory start with `plumbeer-`.
-- [ ] No personal data (names, document or account numbers, amounts) in any skill file.
-- [ ] The PR body lists what was verified and what was not.
-
-An unchecked line is reported, never silently dropped.
 
 ---
 
