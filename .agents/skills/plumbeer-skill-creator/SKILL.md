@@ -32,7 +32,7 @@ It handles:
 - Basic instruction structure
 - Trigger evals and description tuning (needs a working `claude -p`; if it fails with a 401, ask the user to re-authenticate, and record the trigger test as not run)
 
-If the skill is not in your skill list, stop and tell the user. Do not substitute hand-written scaffolding. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
+If the skill is not in your skill list, do the scaffolding and frontmatter checks by hand with the Step 2 specs, and say in the PR that Step 1 did not run and why. Never skip it silently. When updating an existing skill, run this step too: the review catches description and structure drift that edits by hand miss.
 
 ---
 
@@ -98,8 +98,6 @@ For autonomous operations (PR merges, file writes, commits):
 ```
 
 This prevents accidental commits, secret leaks, or bad merges.
-
-**Exception:** if the user has already granted a standing permission for a specific, bounded operation (for example "writing files to the output folder needs no confirmation"), write that permission into the skill and skip the prompt for that operation only. Anything outside its bounds, and anything that pays, deletes or changes state, still asks.
 
 ### Principle 6: Moderate detail is your target
 
