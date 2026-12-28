@@ -5,7 +5,7 @@ license: MIT
 compatibility: >-
   Requires Claude in Chrome (the mcp__claude-in-chrome__* tools) with the user already
   logged in to the vendor portal; the built-in browser pane is not supported.
-  kids-school and rent also need macOS with swift; rent and health-insurance need the Gmail connector (health-insurance needs no Chrome). Uses
+  kids-school and rent also need macOS with swift; rent and health-insurance need the Gmail connector (health-insurance needs macOS with swift, no Chrome). Uses
   pdftotext (poppler) for content checks when it is installed.
 metadata:
   author: plumbeer
@@ -25,7 +25,7 @@ One procedure, one file per vendor. The procedure below is vendor-neutral; every
 | Santander Financiamentos (vehicle financing, Brazil) | [vendors/santander.md](vendors/santander.md) | Carnê (parcels after the current one) validated; current parcel not obtainable via the portal (Gerar boleto failed), see file |
 | Kids school tuition (Agenda Edu portal, Brazil) | [vendors/kids-school.md](vendors/kids-school.md) | One unpaid Mensalidade boleto validated; see file for the rest |
 | Rent (Imobiliária Pinotti, emailed Superlógica invoice, Brazil) | [vendors/rent.md](vendors/rent.md) | One unpaid invoice validated: receipt PDF and Pix code |
-| Health insurance (Amil, emailed boleto, Brazil) | [vendors/health-insurance.md](vendors/health-insurance.md) | Attachment and code checks validated; PDF stays password-protected |
+| Health insurance (Amil, emailed boleto, Brazil) | [vendors/health-insurance.md](vendors/health-insurance.md) | Attachment, PDF content and code checks validated |
 
 Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a download for an unlisted vendor.
 
@@ -59,7 +59,7 @@ Use Claude in Chrome (`mcp__claude-in-chrome__*`); load its tools in one ToolSea
 
 - Never pay, negotiate, change settings or click anything that changes account state.
 - Never delete or overwrite other files in `~/Downloads`.
-- Never put personal data (names, addresses, document numbers, account numbers) in skill files; keep those in the run, not the repo.
+- Never put personal data (names, addresses, document numbers, account numbers) in skill files; keep those in the run, not the repo. One exception, chosen by the owner: a PDF open password written in its vendor file.
 - Login lockouts exist: do not retry logins; tell the user.
 - Vendor files must say what was verified live and what was not.
 

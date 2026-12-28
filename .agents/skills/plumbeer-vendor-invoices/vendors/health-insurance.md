@@ -20,11 +20,12 @@ Monthly health plan boleto, Brazil. Amil emails it with the PDF attached. Slug: 
 
 1. `download_gmail_attachment` with the message ID and the attachment name (seen: `Boleto_eFaturamento_<date time>.pdf`, listed as `text/plain` but it is a PDF). It saves a local file and prints its path.
 2. `cp -n` it to `<target>.pdf`, picking a free name first. Do not use `~/Downloads` diffing (step 7).
-3. Verify with `file` (PDF) and size > 0. The PDF is password-protected, so `pdftotext` cannot read it.
+3. Verify with `file` (PDF) and size > 0.
+4. The PDF is password-protected. After the barcode check below, run `swift <skill folder>/scripts/check_pdf.swift <target>.pdf 50749 <due DD/MM/YYYY> <amount 1.234,56>` (macOS only). `pdftotext` rejects this password, so do not use it here.
 
 Target name: `YYYY-MM.pdf` by due month.
 
-**The password stays with the user.** It is made from the holder's CNPJ. Do not ask for it, look it up, type it or remove the protection. Tell the user the email says which digits open it.
+**Password**: `50749` (first 5 digits of the holder's CNPJ). The owner chose to store these digits here. Store no other digits of it. Keep the file protected, and tell the user this password when reporting.
 
 ## Payment codes
 
@@ -50,4 +51,4 @@ printf %s "$code" | python3 -I <skill folder>/scripts/check_pix.py --dynamic && 
 
 ## Verified vs not verified
 
-Verified live (Dec 2026): Gmail search, reading the email, attachment download (a one-page protected PDF), barcode check digits, amount and due date, Pix CRC check. Not verified: opening the PDF with its password, copying the Pix code to the clipboard, pasting it into a bank app, an email for a paid month.
+Verified live (Dec 2026): Gmail search, reading the email, attachment download (a one-page protected PDF), opening it with the password (due date, amount and barcode found), barcode check digits, amount and due date, Pix CRC check. Not verified: copying the Pix code to the clipboard, pasting it into a bank app, an email for a paid month.
