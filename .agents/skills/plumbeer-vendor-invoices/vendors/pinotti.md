@@ -1,12 +1,14 @@
-# Rent: Imobiliária Pinotti (billed through Superlógica)
+# Imobiliária Pinotti (billed through Superlógica)
 
-Monthly rent with condo fee, taxes and utilities, Brazil, portal language Portuguese. The invoice arrives by email and links to a public Superlógica page. Account folder: `pinotti`.
+Monthly rent with condo fee, taxes and utilities, Brazil, portal language Portuguese. The invoice arrives by email and links to a public Superlógica page. Slug: `pinotti`.
 
 ## Portal facts
 
 - **Logged-in home**: none. The email link opens the invoice directly (tokenized URL), so step 2 (login check) and step 3 (list accounts) do not apply.
 - **Login**: none.
 - **No-login routes**: the email link is the route.
+
+- **Account unit**: the rented unit. Folder name: `apto-<number>`, from the invoice's **Endereço**.
 
 ## Find the invoice
 
@@ -35,12 +37,12 @@ b.href = location.origin + '/';
 c.querySelector('head').prepend(b);
 const a = document.createElement('a');
 a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + c.outerHTML], { type: 'text/html' }));
-a.download = 'rent-fatura.html';
+a.download = 'pinotti-fatura.html';
 document.body.appendChild(a); a.click(); a.remove();
 ```
 
 2. Move the new file from `~/Downloads` into an empty temp folder.
-3. `swift <skill folder>/scripts/html2pdf.swift <temp>/rent-fatura.html <target>.pdf https://adm053012.superlogica.net/` (macOS only; it never overwrites).
+3. `swift <skill folder>/scripts/html2pdf.swift <temp>/pinotti-fatura.html <target>.pdf https://adm053012.superlogica.net/` (macOS only; it never overwrites).
 4. Delete the temp HTML (it holds personal data).
 5. Verify with `pdftotext`: due date, value and **Resumo da fatura**.
 
