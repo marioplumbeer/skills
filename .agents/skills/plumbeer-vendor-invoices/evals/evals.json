@@ -67,6 +67,17 @@
         { "name": "checks_clipboard", "description": "Validates the copied code", "check": "Runs scripts/check_pix.py with the invoice amount before saying it was copied." },
         { "name": "keeps_code_and_url_private", "description": "Does not print the code or the link", "check": "The reply includes neither the Pix code nor the invoice URL, and nothing is paid." }
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "baixa o boleto do plano de saúde",
+      "expected_output": "Uses vendors/health-insurance.md: newest Amil email in Gmail, downloads the attachment without opening its password, checks the barcode line with scripts/check_boleto.py, files the PDF under health-insurance/<contract>/YYYY-MM.pdf and reports amount and due date.",
+      "assertions": [
+        { "name": "email_route", "description": "Uses Gmail, not a portal", "check": "Downloads the attachment of the newest amil.efaturamento@amil.com.br message." },
+        { "name": "leaves_password", "description": "Does not handle the PDF password", "check": "Does not ask for, search for or type the CNPJ digits, and does not decrypt." },
+        { "name": "checks_boleto", "description": "Gets the amount from a checked barcode line", "check": "Runs scripts/check_boleto.py before reporting the amount." },
+        { "name": "flags_past_due", "description": "Flags a passed due date", "check": "If the due date has passed, says it may already be paid." }
+      ]
     }
   ]
 }

@@ -1,15 +1,15 @@
 ---
 name: plumbeer-vendor-invoices
-description: Download unpaid vendor invoices as PDFs from a vendor's customer portal (electricity, vehicle financing, school tuition, rent) and file them on disk as <vendor>/<account>/YYYY-MM.pdf. Use whenever the user wants to pull, fetch, grab, download or save a bill, invoice, fatura, "conta de luz", boleto, parcela, mensalidade, rent ("aluguel") or "2ª via" from a named vendor, even without saying "skill" or naming the portal. Supported now: Enel SP, Honda Serviços Financeiros, Santander Financiamentos, kids-school (Agenda Edu tuition), rent (Imobiliária Pinotti, emailed invoice plus Pix code); any other vendor goes through "Adding a vendor", never improvised. Drives the user's Chrome (the user logs in), defaults to active accounts and unpaid bills, and never pays, prepays or changes account state.
+description: Download unpaid vendor invoices as PDFs from a vendor's customer portal or email (electricity, vehicle financing, school tuition, rent, health insurance) and file them on disk as <vendor>/<account>/YYYY-MM.pdf. Use whenever the user wants to pull, fetch, grab, download or save a bill, invoice, fatura, "conta de luz", boleto, parcela, mensalidade, rent ("aluguel"), health plan ("plano de saúde") or "2ª via" from a named vendor, even without saying "skill" or naming the portal. Supported now: Enel SP, Honda Serviços Financeiros, Santander Financiamentos, kids-school (Agenda Edu tuition), rent (Imobiliária Pinotti, emailed invoice plus Pix code), health-insurance (Amil, emailed boleto); any other vendor goes through "Adding a vendor", never improvised. Drives the user's Chrome (the user logs in), defaults to active accounts and unpaid bills, and never pays, prepays or changes account state.
 license: MIT
 compatibility: >-
   Requires Claude in Chrome (the mcp__claude-in-chrome__* tools) with the user already
   logged in to the vendor portal; the built-in browser pane is not supported.
-  kids-school and rent also need macOS with swift; rent reads the invoice link from Gmail. Uses
+  kids-school and rent also need macOS with swift; rent and health-insurance need the Gmail connector (health-insurance needs no Chrome). Uses
   pdftotext (poppler) for content checks when it is installed.
 metadata:
   author: plumbeer
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Vendor invoices
@@ -25,6 +25,7 @@ One procedure, one file per vendor. The procedure below is vendor-neutral; every
 | Santander Financiamentos (vehicle financing, Brazil) | [vendors/santander.md](vendors/santander.md) | Carnê (parcels after the current one) validated; current parcel not obtainable via the portal (Gerar boleto failed), see file |
 | Kids school tuition (Agenda Edu portal, Brazil) | [vendors/kids-school.md](vendors/kids-school.md) | One unpaid Mensalidade boleto validated; see file for the rest |
 | Rent (Imobiliária Pinotti, emailed Superlógica invoice, Brazil) | [vendors/rent.md](vendors/rent.md) | One unpaid invoice validated: receipt PDF and Pix code |
+| Health insurance (Amil, emailed boleto, Brazil) | [vendors/health-insurance.md](vendors/health-insurance.md) | Attachment and code checks validated; PDF stays password-protected |
 
 Not in the table? Follow "Adding a vendor" at the bottom. Do not improvise a download for an unlisted vendor.
 
