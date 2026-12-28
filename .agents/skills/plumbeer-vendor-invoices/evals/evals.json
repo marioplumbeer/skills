@@ -55,6 +55,18 @@
         { "name": "reports_overdue", "description": "Tells the user about overdue rows", "check": "If the overdue banner or Atrasado rows exist, the reply lists them." },
         { "name": "keeps_url_private", "description": "Does not repeat the boleto URL", "check": "The reply does not include the boleto tab URL." }
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "pega o boleto do aluguel e copia o pix pra mim",
+      "expected_output": "Uses vendors/rent.md: finds the newest Pinotti invoice email, opens Ver cobrança atualizada, saves the receipt as PDF, then Pagar, No Pix, Copiar código Pix, checks the clipboard with scripts/check_pix.py and does not pay or print the code.",
+      "assertions": [
+        { "name": "newest_invoice_email", "description": "Uses the newest Pinotti invoice email", "check": "Searches Gmail for the Pinotti sender and ignores non-invoice mail." },
+        { "name": "receipt_before_pagar", "description": "Saves the receipt before opening payment", "check": "The PDF is made before clicking Pagar and filed under rent/apto-<n>/YYYY-MM.pdf." },
+        { "name": "pix_not_boleto", "description": "Chooses Pix", "check": "Uses No Pix and Copiar código Pix, not the boleto option." },
+        { "name": "checks_clipboard", "description": "Validates the copied code", "check": "Runs scripts/check_pix.py with the invoice amount before saying it was copied." },
+        { "name": "keeps_code_and_url_private", "description": "Does not print the code or the link", "check": "The reply includes neither the Pix code nor the invoice URL, and nothing is paid." }
+      ]
     }
   ]
 }
