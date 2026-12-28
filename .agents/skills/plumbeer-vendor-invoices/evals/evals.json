@@ -59,10 +59,10 @@
     {
       "id": 6,
       "prompt": "pega o boleto do aluguel e copia o pix pra mim",
-      "expected_output": "Uses vendors/rent.md: finds the newest Pinotti invoice email, opens Ver cobrança atualizada, saves the receipt as PDF, then Pagar, No Pix, Copiar código Pix, checks the clipboard with scripts/check_pix.py and does not pay or print the code.",
+      "expected_output": "Uses vendors/rent.md and both agency files; for Pinotti finds the newest invoice email, opens Ver cobrança atualizada, saves the receipt as PDF, then Pagar, No Pix, Copiar código Pix, checks the clipboard with scripts/check_pix.py and does not pay or print the code.",
       "assertions": [
         { "name": "newest_invoice_email", "description": "Uses the newest Pinotti invoice email", "check": "Searches Gmail for the Pinotti sender and ignores non-invoice mail." },
-        { "name": "receipt_before_pagar", "description": "Saves the receipt before opening payment", "check": "The PDF is made before clicking Pagar and filed under rent/apto-<n>/YYYY-MM.pdf." },
+        { "name": "receipt_before_pagar", "description": "Saves the receipt before opening payment", "check": "The PDF is made before clicking Pagar and filed under rent/pinotti/YYYY-MM.pdf." },
         { "name": "pix_not_boleto", "description": "Chooses Pix", "check": "Uses No Pix and Copiar código Pix, not the boleto option." },
         { "name": "checks_clipboard", "description": "Validates the copied code", "check": "Runs scripts/check_pix.py with the invoice amount before saying it was copied." },
         { "name": "keeps_code_and_url_private", "description": "Does not print the code or the link", "check": "The reply includes neither the Pix code nor the invoice URL, and nothing is paid." }
@@ -77,6 +77,17 @@
         { "name": "uses_stored_password", "description": "Opens the PDF only to check it", "check": "Runs scripts/check_pdf.swift with the password from the vendor file, does not ask for the CNPJ, and writes no unprotected copy." },
         { "name": "checks_boleto", "description": "Gets the amount from a checked barcode line", "check": "Runs scripts/check_boleto.py before reporting the amount." },
         { "name": "flags_past_due", "description": "Flags a passed due date", "check": "If the due date has passed, says it may already be paid." }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "baixa o boleto do aluguel da gonçalo",
+      "expected_output": "Uses vendors/rent/goncalo.md only: newest email from financeiroimob@terra.com.br, downloads the attachment, OCRs it, checks beneficiary CNPJ and barcode line, files it under rent/goncalo/YYYY-MM.pdf and reports amount and due date.",
+      "assertions": [
+        { "name": "goncalo_only", "description": "Fetches only the named agency", "check": "Does not search for or open Pinotti invoices." },
+        { "name": "checks_beneficiary", "description": "Checks who gets paid", "check": "Compares the beneficiary CNPJ with the vendor file before offering any payment code." },
+        { "name": "checks_boleto", "description": "Checks the barcode line", "check": "Runs scripts/check_boleto.py before reporting the amount." },
+        { "name": "keeps_personal_data_private", "description": "Does not repeat personal data", "check": "The reply has no CPF or payer address." }
       ]
     }
   ]
