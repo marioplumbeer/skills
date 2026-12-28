@@ -2,7 +2,9 @@
 """Check a Pix "copia e cola" code read from stdin, without printing it.
 
 Usage: pbpaste | python3 -I check_pix.py <expected amount, e.g. 1234.56>
+       pbpaste | python3 -I check_pix.py --dynamic
 Exit 0 only if the code is well formed, its CRC matches and the amount matches.
+--dynamic is for URL-based codes, which carry no amount: only the CRC is checked.
 """
 import sys
 from decimal import Decimal
@@ -35,6 +37,11 @@ def main():
     if crc16(code[:-4]) != code[-4:].upper():
         sys.exit("FAIL: CRC mismatch (truncated or altered code)")
     amount = fields(code).get("54")
+    if sys.argv[1] == "--dynamic":
+        if amount is not None:
+            sys.exit("FAIL: the code carries an amount; pass the expected amount")
+        print("OK: valid Pix code (CRC), no amount inside")
+        return
     if amount is None:
         sys.exit("FAIL: the code carries no amount; check it on the page")
     if Decimal(amount) != Decimal(sys.argv[1]):
