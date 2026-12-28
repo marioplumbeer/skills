@@ -1,6 +1,6 @@
-# Health insurance (Amil, boleto by email)
+# Amil (boleto by email)
 
-Monthly health plan boleto, Brazil. Amil emails it with the PDF attached. Slug: `health-insurance`.
+Monthly health plan boleto, Brazil. Amil emails it with the PDF attached. Slug: `amil`.
 
 ## Portal facts
 

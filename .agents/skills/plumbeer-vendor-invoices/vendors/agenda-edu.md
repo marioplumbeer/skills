@@ -1,6 +1,6 @@
-# Kids school tuition (web.agendaedu.com)
+# Agenda Edu (web.agendaedu.com)
 
-School tuition and after-school fees, Brazil, portal language Portuguese. Agenda Edu portal; the bills are an embedded Sisalu module (sisalu.com.br). Slug: `kids-school`.
+School tuition and after-school fees, Brazil, portal language Portuguese. Agenda Edu portal; the bills are an embedded Sisalu module (sisalu.com.br). Slug: `agenda-edu`.
 
 ## Portal facts
 
@@ -40,12 +40,12 @@ b.href = location.origin + location.pathname;
 c.querySelector('head').prepend(b);
 const a = document.createElement('a');
 a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + c.outerHTML], { type: 'text/html' }));
-a.download = 'kids-school-boleto.html';
+a.download = 'agenda-edu-boleto.html';
 document.body.appendChild(a); a.click(); a.remove();
 ```
 
 2. Move the new file from `~/Downloads` into an empty temp folder.
-3. `mkdir -p` the target folder (the script does not create it), then run `swift <skill folder>/scripts/html2pdf.swift <temp>/kids-school-boleto.html <target>.pdf https://sisalu.com.br/api/tutorweb/boleto/ver` (macOS only; it never overwrites).
+3. `mkdir -p` the target folder (the script does not create it), then run `swift <skill folder>/scripts/html2pdf.swift <temp>/agenda-edu-boleto.html <target>.pdf https://sisalu.com.br/api/tutorweb/boleto/ver` (macOS only; it never overwrites).
 4. Delete the temp HTML (it holds personal data) and close the boleto tab.
 
 - Target name: `YYYY-MM-<type>.pdf` (due month; type = `mensalidade`, `periodo-alimentacao`, `matricula`), then `_2` if taken.

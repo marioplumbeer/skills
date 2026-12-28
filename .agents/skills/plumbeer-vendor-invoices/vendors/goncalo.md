@@ -1,11 +1,13 @@
-# Rent: Imobiliária Gonçalo (boleto by email)
+# Imobiliária Gonçalo (boleto by email)
 
-Monthly rent boleto, Brazil. The agency emails it with the PDF attached. Account folder: `goncalo`.
+Monthly rent boleto, Brazil. The agency emails it with the PDF attached. Slug: `goncalo`.
 
 ## Portal facts
 
 - **Logged-in home**: none. Everything comes from Gmail (Gmail connector), so Chrome and the login and account steps (2, 3, 6) do not apply.
 - **No-login routes**: the email. The agency site also offers a 2ª via by CPF or CNPJ; not used, do not type either.
+
+- **Account unit**: the rented house. Folder name: `casa-<number>`, from the payer address on the boleto.
 
 ## Find the invoice
 
