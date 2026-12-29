@@ -53,6 +53,14 @@ document.body.appendChild(a); a.click(); a.remove();
 - Verify with `pdftotext`: due date, value, and the month named in **Instruções**. Look at every rendered PDF to confirm the barcode is there: a failed image still exits 0.
 - The boleto may show a discounted total until the due date: report both values.
 
+## Email fallback (not verified in this skill)
+
+Use only if the portal route fails, or the user asks for the emailed bill. Needs the Gmail connector; if the sender is unknown, ask the user.
+
+- A school may email each bill type separately (tuition and after-school in two messages), with a short `sisalu.com.br/u/...` link and the typeable line.
+- The linked page has no PDF button. An earlier run noted that Chrome headless `--print-to-pdf` saved it; if that yields no file, stop and say so.
+- Treat the link like the boleto URL in Quirks: it may expose the payer's data. Check the PDF as in "PDF download".
+
 ## Quirks
 
 - The boleto tab URL carries the payer's personal data. Never repeat, log, edit or re-open it by hand.
@@ -64,4 +72,4 @@ document.body.appendChild(a); a.click(); a.remove();
 
 ## Verified vs not verified
 
-Verified live (Dec 2026): profile selection, Boletos de Mensalidade, year switching, the three statuses, one **A Pagar** Mensalidade from Ver Boleto to PDF with text and barcode checked. Not verified: more than one student or school profile, an Atrasado boleto (those seen had no link), a Período + alimentação or Matrícula boleto, custom output folder, expired session.
+Verified live (Dec 2026): profile selection, Boletos de Mensalidade, year switching, the three statuses, one **A Pagar** Mensalidade from Ver Boleto to PDF with text and barcode checked. Not verified: more than one student or school profile, an Atrasado boleto (those seen had no link), a Período + alimentação or Matrícula boleto, custom output folder, expired session, the email fallback (from an earlier session note, never run through this skill).
