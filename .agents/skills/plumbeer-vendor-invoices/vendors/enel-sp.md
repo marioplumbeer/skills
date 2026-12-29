@@ -4,8 +4,9 @@ Electricity distributor, São Paulo state, Brazil. Portal language: Portuguese. 
 
 ## Portal facts
 
+- **Start here**: `https://www.enel.com.br/content/enel-br/pt-saopaulo/login.html` (the **Acesse a Agência Virtual** link on `/pt-saopaulo.html`). It opens the login form. Do not start at a private-area URL: it can spin with no login form.
 - **Logged-in home**: `https://www.enel.com.br/pt-saopaulo/private-area/home.html`. Logged in = shows the user's name and "N/M Instalações". Only "Olá" with no name = not usable (see Account problem).
-- **Login**: `https://www.enel.com.br/pt-saopaulo/login.html` (email or celular + password, hCaptcha). User does it. Lockout after 10 failed attempts.
+- **Login**: email or celular + password, hCaptcha. User does it. Lockout after 10 failed attempts.
 - **Account unit**: *instalação* (installation number, 10 digits).
 - **No no-login route** exists on the official site (checked the 2ª via page). Third-party guides describing a CPF-only flow were not found on enel.com.br.
 
@@ -44,6 +45,8 @@ Electricity distributor, São Paulo state, Brazil. Portal language: Portuguese. 
 ## Account problem (known failure mode)
 
 After login the home page spins forever; console shows `Cannot read properties of null (reading 'enel_id')` / `'ANLAGE'`; `sessionStorage.alertMergeLogin` says Enel found a duplicate registration and to call **0800-7272-120** for a "unificação de cadastro". Logging in with the other identifier (email vs phone) loaded the account. Tell the user; do not retry logins.
+
+If the home page spins after the user says they logged in, check this before blaming the URL: run `!!sessionStorage.getItem('alertMergeLogin')` with `javascript_tool`. Seen again on 2026-12-29, after a fresh login from the start link.
 
 ## Verified vs not verified
 
